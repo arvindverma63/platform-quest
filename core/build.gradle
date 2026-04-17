@@ -1,0 +1,7 @@
+dependencies {
+  api "com.badlogicgames.gdx:gdx:$gdxVersion"
+}
+
+tasks.withType(JavaCompile).configureEach {
+  options.incremental = true
+}

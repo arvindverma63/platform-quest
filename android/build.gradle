@@ -1,0 +1,32 @@
+apply plugin: "com.android.application"
+
+android {
+  namespace "com.mario.android"
+  compileSdkVersion Integer.parseInt(androidCompileSdk)
+
+  defaultConfig {
+    applicationId "com.mario.android"
+    minSdkVersion Integer.parseInt(androidMinSdk)
+    targetSdkVersion Integer.parseInt(androidTargetSdk)
+    versionCode 1
+    versionName projectVersion
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+
+  sourceSets {
+    main {
+      manifest.srcFile "src/main/AndroidManifest.xml"
+      java.srcDirs = ["src/main/java"]
+      assets.srcDirs = ["../assets"]
+    }
+  }
+}
+
+dependencies {
+  implementation project(":core")
+  implementation "com.badlogicgames.gdx:gdx-backend-android:$gdxVersion"
+}

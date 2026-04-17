@@ -1,0 +1,52 @@
+buildscript {
+  repositories {
+    mavenCentral()
+    google()
+    gradlePluginPortal()
+  }
+  dependencies {
+    classpath "com.android.tools.build:gradle:8.9.3"
+  }
+}
+
+allprojects {
+  apply plugin: "eclipse"
+  apply plugin: "idea"
+
+  repositories {
+    mavenCentral()
+    google()
+  }
+}
+
+configure(subprojects.findAll { it.name != "android" }) {
+  apply plugin: "java-library"
+
+  group = "com.mario"
+  version = projectVersion
+
+  def toolchainVersion = Integer.parseInt(findProperty("javaVersion").toString())
+
+  java {
+    toolchain {
+      languageVersion = JavaLanguageVersion.of(toolchainVersion)
+    }
+  }
+
+  tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    if (JavaVersion.current().isJava9Compatible()) {
+      options.release.set(toolchainVersion)
+    }
+  }
+
+  test {
+    useJUnitPlatform()
+  }
+}
+
+configure(subprojects) {
+  eclipse.project.name = "${appName}-${project.name}"
+}
+
+eclipse.project.name = "${appName}-parent"
